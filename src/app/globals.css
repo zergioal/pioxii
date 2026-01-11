@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --pio-blue: #2b5494;
+  --pio-yellow: #fcf015;
+  --page-max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(
+      1000px 500px at 10% 0%,
+      rgba(252, 240, 21, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 420px at 90% 10%,
+      rgba(255, 255, 255, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(43, 84, 148, 1) 0%, rgba(20, 40, 80, 1) 100%);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--pio-yellow);
+  outline-offset: 3px;
+}
+
+.container-pio {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Tarjeta base elegante */
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(226, 232, 240, 1);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.12);
+}
+
+/* Hover elegante tipo “energía” pero premium: underline luminoso + shimmer suave */
+.nav-link {
+  position: relative;
+  border-radius: 14px;
+  transition: transform 160ms ease, color 160ms ease,
+    background-color 160ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(252, 240, 21, 0.95),
+    rgba(255, 255, 255, 0.9),
+    rgba(252, 240, 21, 0.95),
+    transparent
+  );
+  opacity: 0;
+  transform: translateY(4px) scaleX(0.75);
+  filter: blur(0.2px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0;
+  background: radial-gradient(
+    120px 40px at 20% 50%,
+    rgba(252, 240, 21, 0.22),
+    transparent 60%
+  );
+  transition: opacity 160ms ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  color: var(--pio-blue);
+}
+
+.nav-link:hover::after {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+}
+
+/* Navbar shell (azul institucional + brillo sutil) */
+.nav-shell {
+  background: radial-gradient(
+      900px 280px at 20% 0%,
+      rgba(252, 240, 21, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      700px 240px at 85% 20%,
+      rgba(255, 255, 255, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(43, 84, 148, 0.98), rgba(25, 50, 95, 0.98));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Hover premium visible (glow + underline animado + micro-shimmer) */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 14px;
+  padding: 0.55rem 0.75rem;
+  transition: transform 180ms ease, background-color 180ms ease,
+    color 180ms ease;
+  isolation: isolate;
+}
+
+/* halo */
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  background: radial-gradient(
+    120px 40px at 20% 50%,
+    rgba(252, 240, 21, 0.22),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+  z-index: -1;
+}
+
+/* underline animado + shimmer */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(252, 240, 21, 0.95),
+    rgba(255, 255, 255, 0.9),
+    rgba(252, 240, 21, 0.95),
+    transparent
+  );
+  opacity: 0;
+  transform: translateY(6px) scaleX(0.72);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+}
+
+.nav-link:hover::after {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+}
+
+/* Estado activo */
+.nav-link[data-active="true"] {
+  background-color: rgba(252, 240, 21, 0.16);
+  color: rgba(255, 255, 255, 1);
+}
+
+.nav-link[data-active="true"]::after {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+}
+
+/* Para links sobre fondo blanco (cards) */
+.nav-link--light {
+  color: rgba(15, 23, 42, 0.92);
+}
+.nav-link--light:hover {
+  background-color: rgba(2, 6, 23, 0.04);
+}
+.nav-link--light[data-active="true"] {
+  background-color: rgba(43, 84, 148, 0.1);
+  color: rgba(43, 84, 148, 1);
+}
+.nav-link--light::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(43, 84, 148, 0.9),
+    rgba(252, 240, 21, 0.95),
+    rgba(43, 84, 148, 0.9),
+    transparent
+  );
+}
